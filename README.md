@@ -2,6 +2,10 @@
 
 Local torrent retrieval app for Windows 10/11 (64-bit). Modular monolith: C++/libtorrent engine + Java 21 Spring Boot backend + React frontend. All services local; HTTP delivery loopback-bound for IDM compatibility.
 
+## The Story
+
+I wanted to build my own tool — something local, private, and fully under my control — and decided to work on it. SURFING is the result: a modular monolith that retrieves authorized torrent content and serves completed files through a local, IDM-compatible HTTP delivery loop. No cloud, no debrid, no external dependencies. Just your machine, your torrents, your files.
+
 ## Prerequisites
 - Windows 10/11 x64, 16 GB RAM recommended
 - OpenJDK 21, Maven, Node.js 20+
