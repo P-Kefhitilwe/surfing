@@ -31,9 +31,24 @@ cmake --build torrent-engine\cmake-build-msvc --config Release
 scripts\build.ps1 -Package
 ```
 
+## Running as a background Windows service
+SURFING is not registered as a Windows service by default. To run it persistently:
+
+**Option A — NSSM (recommended):**
+```powershell
+nssm install SURFING "powershell.exe" "-ExecutionPolicy Bypass -File `"C:\Program Files\SURFING\bin\Start-SURFING.ps1`""
+nssm set SURFING Start SERVICE_AUTO_START
+nssm start SURFING
+```
+
+**Option B — Windows Scheduled Task:**
+Create a task that runs `powershell.exe -ExecutionPolicy Bypass -File "C:\Program Files\SURFING\bin\Start-SURFING.ps1"` at user logon, hidden, with "Run whether user is logged on or not".
+
+**Option C — Manual:** Launch from the Start menu shortcut; the app starts the engine + backend and opens the UI.
+
 ## Known limitations
 - No auto-updater; download new installer for updates
-- Windows service not registered by default (run via Start menu; use NSSM or Scheduled Task for background service)
+- Windows service not registered by default (use NSSM or Scheduled Task above for background service)
 - Tested on Windows 10/11 x64 with Java 21
 - Download completion requires torrent peers/seeds available on the network
 

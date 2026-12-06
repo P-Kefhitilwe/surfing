@@ -3,7 +3,7 @@ AppId={{D1F5A0C3-0F5B-4E95-9A18-SURFING-APP}}
 AppName=SURFING
 AppVersion=1.0.0
 AppPublisher=SURFING
-DefaultDirName={autopf}\SURFING
+DefaultDirName={localappdata}\SURFING
 DefaultGroupName=SURFING
 OutputDir=..\build\installer
 OutputBaseFilename=SURFING-Setup-1.0.0
@@ -30,7 +30,8 @@ Name: "{autodesktop}\SURFING"; Filename: "powershell.exe"; Parameters: "-Executi
 Name: "desktopicon"; Description: "Create a &desktop icon"; GroupDescription: "Additional icons:"
 
 [Run]
-Filename: "powershell.exe"; Parameters: "-ExecutionPolicy Bypass -WindowStyle Hidden -File ""{app}\bin\Start-SURFING.ps1"""; Description: "Launch SURFING"; Flags: nowait postinstall skipifsilent
+; Auto-launch disabled for silent install stability; launch via Start menu instead
+; Filename: "powershell.exe"; Parameters: "-ExecutionPolicy Bypass -WindowStyle Hidden -File ""{app}\bin\Start-SURFING.ps1"""; Description: "Launch SURFING"; Flags: nowait postinstall skipifsilent
 
 [UninstallRun]
 Filename: "powershell.exe"; Parameters: "-ExecutionPolicy Bypass -File ""{app}\bin\Stop-SURFING.ps1"""; RunOnceId: "StopSurfing"; Flags: runhidden waituntilterminated
