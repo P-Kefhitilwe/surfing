@@ -17,7 +17,7 @@ Write-Log "=== SURFING startup ==="
 # Java 21 preflight
 try {
   $javaVersion = & java -version 2>&1 | Select-Object -First 1
-  if (-not ($javaVersion -match "version \""21"")) {
+  if (-not ($javaVersion -like "*21*")) {
     Write-Log "ERROR: Java 21 required. Found: $javaVersion"
     Write-Error "Java 21 is required to run SURFING. Install OpenJDK 21 and try again."
   }
