@@ -37,8 +37,6 @@ target_link_libraries(surfing_node PRIVATE torrent-rasterbar)
 
 target_compile_definitions(surfing_node PRIVATE
     TORRENT_USE_OPENSSL
-    TORRENT_DISABLE_EXTENSIONS
-    TORRENT_DISABLE_DHT
     TORRENT_NO_DEPRECATE
     BOOST_ALL_NO_LIB
     BOOST_ASIO_STANDALONE
