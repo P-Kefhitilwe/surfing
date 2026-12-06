@@ -4,7 +4,13 @@
 
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
-$LogFile = Join-Path $Root "logs\startup.log"
+$DataDir = Join-Path $env:LOCALAPPDATA "SURFING"
+$LogsDir = Join-Path $DataDir "logs"
+$Downloads = Join-Path $env:USERPROFILE "Downloads\SURFING"
+$Incomplete = Join-Path $Downloads "incomplete"
+$Completed = Join-Path $Downloads "completed"
+New-Item -ItemType Directory -Force -Path $DataDir,$LogsDir,$Downloads,$Incomplete,$Completed | Out-Null
+$LogFile = Join-Path $LogsDir "startup.log"
 
 function Write-Log {
   param([string]$Message)
@@ -13,25 +19,6 @@ function Write-Log {
 }
 
 Write-Log "=== SURFING startup ==="
-
-# Java 21 preflight
-try {
-  $javaVersion = & java -version 2>&1 | Select-Object -First 1
-  if (-not ($javaVersion -like "*21*")) {
-    Write-Log "ERROR: Java 21 required. Found: $javaVersion"
-    Write-Error "Java 21 is required to run SURFING. Install OpenJDK 21 and try again."
-  }
-} catch {
-  Write-Log "ERROR: Java 21 not found"
-  Write-Error "Java 21 is not installed. Install OpenJDK 21 and try again."
-}
-
-$DataDir = Join-Path $env:LOCALAPPDATA "SURFING"
-$LogsDir = Join-Path $DataDir "logs"
-$Downloads = Join-Path $env:USERPROFILE "Downloads\SURFING"
-$Incomplete = Join-Path $Downloads "incomplete"
-$Completed = Join-Path $Downloads "completed"
-New-Item -ItemType Directory -Force -Path $DataDir,$LogsDir,$Downloads,$Incomplete,$Completed | Out-Null
 
 $env:SURFING_DATA_DIR = $DataDir
 $env:SURFING_PORT = "8081"
