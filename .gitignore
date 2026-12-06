@@ -1,0 +1,46 @@
+# .gitignore
+
+# Build outputs
+target/
+*.class
+*.jar
+*.exe
+*.dll
+*.lib
+*.pdb
+cmake-build-*/
+build/
+dist/
+
+# IDE
+.idea/
+*.iml
+.vscode/settings.json
+*.code-workspace
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env.local
+.env.*.local
+frontend/dist/
+frontend/.vite/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# SURFING runtime data
+surfing_data/
+downloads/
+data/
+logs/
+*.db
+*.db-journal
+*.log
+
+# Logs
+*.log

@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SURFING API Schemas",
+  "description": "JSON schemas for request/response validation at the API boundary.",
+  "definitions": {
+    "TorrentJobDto": {
+      "type": "object",
+      "required": ["id", "infohash", "sourceType", "sourceReference", "name", "status", "totalSize", "downloadedSize", "progress", "createdAt", "updatedAt"],
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "infohash": { "type": "string" },
+        "sourceType": { "type": "string", "enum": ["MAGNET", "TORRENT_FILE"] },
+        "sourceReference": { "type": "string" },
+        "name": { "type": "string" },
+        "status": { "type": "string", "enum": ["QUEUED", "FETCHING_METADATA", "READY", "DOWNLOADING", "PAUSED", "VERIFYING", "COMPLETED", "FAILED", "CANCELLED"] },
+        "totalSize": { "type": "integer", "minimum": 0 },
+        "downloadedSize": { "type": "integer", "minimum": 0 },
+        "progress": { "type": "number", "minimum": 0, "maximum": 100 },
+        "downloadSpeed": { "type": "integer", "minimum": 0 },
+        "uploadSpeed": { "type": "integer", "minimum": 0 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "errorMessage": { "type": "string" }
+      }
+    },
+    "SubmitTorrentRequest": {
+      "type": "object",
+      "required": ["source"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1, "maxLength": 4096 }
+      }
+    },
+    "SelectFilesRequest": {
+      "type": "object",
+      "required": ["fileIndices"],
+      "properties": {
+        "fileIndices": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "uniqueItems": true }
+      }
+    },
+    "FileDto": {
+      "type": "object",
+      "required": ["id", "jobId", "relativePath", "fileSize", "downloadedSize", "selected", "completionStatus"],
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "jobId": { "type": "string", "format": "uuid" },
+        "relativePath": { "type": "string" },
+        "fileSize": { "type": "integer", "minimum": 0 },
+        "downloadedSize": { "type": "integer", "minimum": 0 },
+        "selected": { "type": "boolean" },
+        "completionStatus": { "type": "string", "enum": ["NOT_STARTED", "PARTIAL", "COMPLETE"] },
+        "storageLocation": { "type": "string" }
+      }
+    },
+    "SettingsDto": {
+      "type": "object",
+      "required": ["downloadDirectory", "maxActiveTorrents", "maxConnectionsPerTorrent"],
+      "properties": {
+        "downloadDirectory": { "type": "string" },
+        "incompleteDirectory": { "type": "string" },
+        "completedDirectory": { "type": "string" },
+        "maxActiveTorrents": { "type": "integer", "minimum": 1 },
+        "maxConnectionsPerTorrent": { "type": "integer", "minimum": 1 },
+        "downloadBandwidthLimit": { "type": "integer", "minimum": 0 },
+        "uploadBandwidthLimit": { "type": "integer", "minimum": 0 },
+        "freeSpaceWarningThreshold": { "type": "integer", "minimum": 0 },
+        "downloadTokenLifetimeMinutes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "DownloadTokenResponse": {
+      "type": "object",
+      "required": ["token", "expiresAt"],
+      "properties": {
+        "token": { "type": "string" },
+        "expiresAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "required": ["code", "message", "timestamp"],
+      "properties": {
+        "code": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "details": { "type": "object" }
+      }
+    }
+  }
+}
