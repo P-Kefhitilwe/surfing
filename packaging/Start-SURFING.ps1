@@ -24,7 +24,7 @@ $env:SURFING_ENGINE_EXE = Join-Path $Root "engine\surfing_node.exe"
 
 $engine = Start-Process -FilePath (Join-Path $Root "engine\surfing_node.exe") -WorkingDirectory (Join-Path $Root "engine") -PassThru -WindowStyle Hidden
 Start-Sleep -Seconds 1
-$javaArgs = @("-jar", (Join-Path $Root "app\backend-1.0.0.jar"))
+$javaArgs = @("-jar", (Join-Path $Root "app\backend-1.0.0.jar"), "--spring.datasource.url=jdbc:sqlite:$DataDir/surfing.db", "--server.port=8081")
 $backend = Start-Process -FilePath "java" -ArgumentList $javaArgs -WorkingDirectory $Root -PassThru -WindowStyle Hidden
 
 for ($i=0; $i -lt 60; $i++) {

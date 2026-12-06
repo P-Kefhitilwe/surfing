@@ -2,7 +2,7 @@
   application:
     name: surfing-backend
   datasource:
-    url: jdbc:sqlite:${SURFING_DATA_DIR:./data}/surfing.db
+    url: jdbc:sqlite:${SURFING_DATA_DIR:${user.home}/SURFING/data}/surfing.db
     driver-class-name: org.sqlite.JDBC
   jpa:
     database-platform: org.hibernate.community.dialect.SQLiteDialect
@@ -31,4 +31,4 @@ logging:
   level:
     com.surfing: INFO
   file:
-    name: ${SURFING_DATA_DIR:./data}/logs/surfing.log
+    name: ${SURFING_DATA_DIR:${user.home}/SURFING/data}/logs/surfing.log
