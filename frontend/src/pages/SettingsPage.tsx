@@ -13,8 +13,44 @@ export default function SettingsPage() {
   const [settings, setSettings] = useState<SettingsDto>(empty)
   const [msg, setMsg] = useState('')
   const [err, setErr] = useState('')
+  const [update, setUpdate] = useState<{ currentVersion: string; updateAvailable: boolean; latestVersion: string | null; downloadUrl: string | null; releaseUrl: string | null; error: string | null } | null>(null)
+  const [updateMsg, setUpdateMsg] = useState('')
+  const [updateErr, setUpdateErr] = useState('')
+  const [checking, setChecking] = useState(false)
+  const [downloading, setDownloading] = useState(false)
 
   useEffect(() => { apiClient.getSettings().then(r => setSettings(r.data)).catch(e => setErr(e.message)) }, [])
+
+  const checkForUpdates = async () => {
+    setChecking(true); setUpdateMsg(''); setUpdateErr(''); setUpdate(null)
+    try {
+      const res = await apiClient.checkForUpdates()
+      setUpdate(res.data)
+      if (res.data.updateAvailable) {
+        setUpdateMsg(`Update available: v${res.data.latestVersion}`)
+      } else if (res.data.error) {
+        setUpdateErr(res.data.error)
+      } else {
+        setUpdateMsg('You are on the latest version.')
+      }
+    } catch (e: any) {
+      setUpdateErr(e?.response?.data?.message || e.message || 'Update check failed')
+    } finally {
+      setChecking(false)
+    }
+  }
+
+  const downloadUpdate = async () => {
+    setDownloading(true); setUpdateMsg(''); setUpdateErr('')
+    try {
+      const res = await apiClient.downloadUpdate()
+      setUpdateMsg(`Downloaded to ${res.data.path} (${res.data.sizeBytes} bytes). Run the installer to update.`)
+    } catch (e: any) {
+      setUpdateErr(e?.response?.data?.message || e.message || 'Download failed')
+    } finally {
+      setDownloading(false)
+    }
+  }
 
   const save = async () => {
     setMsg(''); setErr('')
@@ -45,6 +81,28 @@ export default function SettingsPage() {
         <label>Free space warning threshold (bytes)<input className="input" type="number" value={settings.freeSpaceWarningThreshold} onChange={e => set('freeSpaceWarningThreshold', Number(e.target.value))} /></label>
         <label>Download token lifetime (minutes)<input className="input" type="number" value={settings.downloadTokenLifetimeMinutes} onChange={e => set('downloadTokenLifetimeMinutes', Number(e.target.value))} /></label>
         <div><button onClick={save}>Save settings</button></div>
+      </div>
+
+      <div className="card">
+        <h3>Updates</h3>
+        <div>Current version: <b>1.0.0</b></div>
+        <button onClick={checkForUpdates} disabled={checking}>
+          {checking ? 'Checking...' : 'Check for updates'}
+        </button>
+        {update && update.updateAvailable && update.downloadUrl && (
+          <div style={{ marginTop: 10 }}>
+            <div>Update available: <b>v{update.latestVersion}</b></div>
+            <button onClick={downloadUpdate} disabled={downloading}>
+              {downloading ? 'Downloading...' : 'Download update'}
+            </button>
+            {update.releaseUrl && (
+              <a href={update.releaseUrl} target="_blank" rel="noopener noreferrer" style={{ marginLeft: 10 }}>View release notes</a>
+            )}
+          </div>
+        )}
+        {updateMsg && <div className="success">{updateMsg}</div>}
+        {updateErr && <div className="error">{updateErr}</div>}
+        {update && update.error && !update.updateAvailable && <div className="error">{update.error}</div>}
       </div>
     </section>
   )

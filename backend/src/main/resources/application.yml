@@ -19,6 +19,9 @@
     resources:
       static-locations: classpath:/static/
 
+app:
+  version: 1.0.0
+
 server:
   address: 127.0.0.1
   port: ${SURFING_PORT:8081}

@@ -77,6 +77,10 @@ export const apiClient = {
 
   downloadUrl: (fileId: string, token: string) =>
     `/api/v1/downloads/${fileId}?token=${token}`,
+
+  // Updates
+  checkForUpdates: () => api.get<{ currentVersion: string; updateAvailable: boolean; latestVersion: string | null; downloadUrl: string | null; releaseUrl: string | null; error: string | null }>('/system/update/check'),
+  downloadUpdate: () => api.post<{ downloaded: boolean; path: string; sizeBytes: number }>('/system/update/download'),
 }
 
 export default apiClient
