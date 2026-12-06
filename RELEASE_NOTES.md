@@ -7,6 +7,8 @@
 - **React + Vite frontend** served by the backend in packaged mode
 - **SQLite database** with Flyway migrations
 - **IDM-compatible HTTP download** with Range/HEAD support and revocable tokens
+- **Auto-update:** Check for and download updates from GitHub releases in Settings
+- **DHT peer discovery:** Engine source configured with DHT enabled (rebuild required to take effect)
 
 ## Packaged distribution
 - **Installer:** `build\installer\SURFING-Setup-1.0.0.exe` (Inno Setup, code-signed)
@@ -24,7 +26,8 @@ C:\Tools\apache-maven-3.9.9\bin\mvn.cmd -f backend\pom.xml -DskipTests package
 # Frontend
 cd frontend; npm test; npm run build
 
-# Engine
+# Engine (requires CMake + MSVC Build Tools)
+cmake -S torrent-engine -B torrent-engine\cmake-build-msvc
 cmake --build torrent-engine\cmake-build-msvc --config Release
 
 # Full package (installer + portable)
@@ -47,7 +50,8 @@ Create a task that runs `powershell.exe -ExecutionPolicy Bypass -File "C:\Progra
 **Option C — Manual:** Launch from the Start menu shortcut; the app starts the engine + backend and opens the UI.
 
 ## Known limitations
-- No auto-updater; download new installer for updates
+- **Engine DHT not yet compiled** — The CMakeLists.txt has DHT enabled but `surfing_node.exe` must be recompiled with CMake + MSVC Build Tools to take effect. Without recompile, downloads rely on tracker URLs only.
+- No auto-updater; download new installer for updates (manual check available in Settings)
 - Windows service not registered by default (use NSSM or Scheduled Task above for background service)
 - Tested on Windows 10/11 x64 with Java 21
 - Download completion requires torrent peers/seeds available on the network
